@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💝 Happy Birthday NAYAB 💝</title>
+
+<!-- GSAP and Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<style>
+  :root{
+    --pink-1: #fff0f6;
+    --pink-2: #ffd6e8;
+    --accent: #ff3d7f;
+    --muted: #6b4b61;
+    --glass: rgba(255,255,255,0.6);
+    --soft-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+  html,body{height:100%;margin:0;font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto;}
+  body{
+    background: linear-gradient(135deg,#ffeef6 0%, #fffaf7 100%);
+    overflow:hidden;
+    color:#333;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .slides { width:100vw; height:100vh; position:relative; overflow:hidden; }
+
+  .slide {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:3rem; opacity:0; pointer-events:none; transform:scale(0.995);
+    transition:opacity 0.6s cubic-bezier(.2,.9,.2,1), transform 0.6s cubic-bezier(.2,.9,.2,1);
+  }
+  .slide.active{ opacity:1; pointer-events:auto; transform:scale(1); }
+
+  .bg { position:absolute; inset:0; z-index:0;
+    background: radial-gradient(circle at 10% 20%, rgba(255,182,193,0.10), transparent 8%),
+                radial-gradient(circle at 90% 80%, rgba(255,223,235,0.10), transparent 10%),
+                linear-gradient(135deg, var(--pink-1), var(--pink-2));
+    background-size:200% 200%; animation:bgMove 18s linear infinite; filter:saturate(1.02);
+  }
+  @keyframes bgMove {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  .card {
+    position:relative; width:min(920px,92%); padding:2.2rem 2.4rem; border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88));
+    box-shadow: var(--soft-shadow); border:1px solid rgba(255,255,255,0.6); z-index:10;
+  }
+
+  .title { font-size:2.6rem; margin:0; color:var(--accent); font-weight:800; }
+  .subtitle { margin-top:0.6rem; color:var(--muted); font-size:1.05rem; line-height:1.5; }
+  .hint { margin-top:1.1rem; font-weight:700; color:#8a5a75; font-size:0.95rem; }
+
+  /* final slide specific */
+  #threeWrap { width:520px; height:380px; border-radius:12px; margin:14px auto 8px; box-shadow: 0 30px 80px rgba(0,0,0,0.14); background:linear-gradient(180deg,#fff6fb,#fff0f6); overflow:visible; position:relative; }
+  #threeCanvas { width:100%; height:100%; display:block; }
+
+  .reveal {
+    position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(0.98);
+    background: linear-gradient(180deg,#fff,#fff7fb); padding:1.6rem 2rem; border-radius:14px;
+    box-shadow:0 28px 80px rgba(0,0,0,0.22); z-index:220; display:none; text-align:center;
+  }
+  .reveal.visible{ display:block; }
+  .reveal h2{ margin:0; font-size:2.2rem; color:var(--accent); }
+  .reveal p{ margin-top:0.6rem; color:#5a4a56; font-size:1rem; }
+  .reveal img{ margin-top:1rem; width:240px; border-radius:12px; }
+
+  .made-love { position:fixed; left:14px; bottom:14px; z-index:240;
+    background:linear-gradient(90deg,#ffd6e8,#fff1f6); border-radius:999px; padding:8px 12px; font-weight:700; color:#8b4b6b; box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .confetti { position:fixed; pointer-events:none; z-index:300; font-size:18px; opacity:0.95; }
+
+  @media(max-width:640px){
+    #threeWrap{ width:92%; height:300px; }
+    .title{ font-size:1.8rem; }
+    .reveal img{ width:180px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- audio -->
+<audio id="bgMusic" src="aud.mp3" loop></audio>
+
+<div class="slides" id="slides">
+
+  <!-- Keep the first 5 slides (simple content) -->
+  <section class="slide active" data-index="0">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">✨ A Lovely Surprise ✨</h1>
+      <p class="subtitle">We prepared something warm and magical just for you — click anywhere to continue the journey.</p>
+      <div class="hint">Tap / Click to continue ➜</div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">🎂 Wishes & Sweetness 🎂</h1>
+      <p class="subtitle">May your day be sprinkled with sweetness and your heart overflow with joy.</p>
+      <div class="hint">Click to go on ➜</div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">🌸 Shine Bright 🌸</h1>
+      <p class="subtitle">Keep shining, laughing, and being your beautiful self. The world celebrates you today.</p>
+      <div class="hint">Next ➜</div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">💖 Wrapped in Love 💖</h1>
+      <p class="subtitle">All these wishes are wrapped up and sent with a lot of love — click to continue.</p>
+      <div class="hint">Almost there ➜</div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">🎁 Tiny Prelude 🎁</h1>
+      <p class="subtitle">Get ready to open your final surprise. Click to begin a short, loving loading.</p>
+      <div class="hint">Click to load ✨</div>
+    </div>
+  </section>
+
+  <!-- Rebuilt final slide with realistic Three.js gift -->
+  <section class="slide" data-index="5" id="final-slide">
+    <div class="bg"></div>
+    <div class="card">
+      <h1 class="title">🎉 Open Your Gift 🎉</h1>
+      <p class="subtitle">Click the gift box below — the lid will blow off with sparkles and reveal your message.</p>
+
+      <div id="threeWrap" aria-hidden="false">
+        <!-- Three.js canvas will be injected here -->
+      </div>
+
+      <div class="hint" style="margin-top:10px;">Click the gift to open ✨</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- loading overlay before last slide (hearts) -->
+<div id="loadingOverlay" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:200; background:rgba(0,0,0,0.36);">
+  <div style="display:flex; gap:18px;">
+    <div class="load-heart" style="font-size:2.2rem; opacity:0; transform:translateY(20px);">💗</div>
+    <div class="load-heart" style="font-size:2.2rem; opacity:0; transform:translateY(20px);">💖</div>
+    <div class="load-heart" style="font-size:2.2rem; opacity:0; transform:translateY(20px);">💘</div>
+  </div>
+</div>
+
+<!-- reveal -->
+<div class="reveal" id="revealBox" role="dialog" aria-hidden="true">
+  <h2>Happy Birthday, NAYAB!</h2>
+  <p>May your year be filled with love, magic, joy, and endless smiles ✨</p>
+  <img src="gif1.gif" alt="Happy birthday gif" />
+  <div style="margin-top:10px;"><button id="closeReveal" style="background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:800;cursor:pointer;">Close</button></div>
+</div>
+
+<div class="made-love">Made with ❤️</div>
+
+<script>
+/* ======================================
+   Slides basic behavior (keeps previous logic)
+   ====================================== */
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+const total = slides.length;
+const bgMusic = document.getElementById('bgMusic');
+let userInteracted = false;
+
+function showSlide(i){
+  slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+  // entrance animation
+  const card = slides[i].querySelector('.card');
+  if(card) gsap.fromTo(card, {y:20, opacity:0, scale:0.995}, {y:0, opacity:1, scale:1, duration:0.7, ease:'power2.out'});
+}
+showSlide(0);
+
+// audio enable
+function enableAudio(){
+  if(userInteracted) return;
+  userInteracted = true;
+  bgMusic.play().catch(()=>{});
+}
+document.addEventListener('click', enableAudio, {once:true});
+
+// slide clicks
+slides.forEach((slide, i) => {
+  slide.addEventListener('click', () => {
+    if(!slide.classList.contains('active')) return;
+    enableAudio();
+
+    if(i === total-2){
+      // show hearts loading then go to last
+      showHeartsLoadingThenGoLast();
+      return;
+    }
+    if(i === total-1) return;
+    current = Math.min(total-1, i+1);
+    showSlide(current);
+  });
+});
+
+function showHeartsLoadingThenGoLast(){
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.style.display = 'flex';
+  const hearts = overlay.querySelectorAll('.load-heart');
+  hearts.forEach((h, idx) => {
+    gsap.to(h, {opacity:1, y:-6, scale:1.06, duration:0.45, delay: idx*0.6, ease:'back.out(1.2)'});
+  });
+  const totalDelay = hearts.length*0.6 + 900;
+  setTimeout(()=>{
+    gsap.to(overlay, {opacity:0, duration:0.5, onComplete: ()=>{
+      overlay.style.display = 'none';
+      current = total-1;
+      showSlide(current);
+    }});
+  }, totalDelay);
+}
+
+/* ======================================
+   THREE.JS: realistic gift (improved)
+   - box + separate lid
+   - high-quality materials (standard)
+   - lid blows off with velocity + sparks/confetti
+   ====================================== */
+let threeInited = false;
+function initGift(){
+  if(threeInited) return;
+  threeInited = true;
+
+  const mount = document.getElementById('threeWrap');
+  const width = mount.clientWidth;
+  const height = mount.clientHeight;
+
+  // Renderer
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  mount.appendChild(renderer.domElement);
+
+  // Scene + Camera
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xffffff);
+  const camera = new THREE.PerspectiveCamera(38, width/height, 0.1, 100);
+  camera.position.set(0, 1.6, 4.5);
+
+  // Lights: HDR-like combo
+  const hemi = new THREE.HemisphereLight(0xffe6f2, 0x555555, 0.8);
+  scene.add(hemi);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+  dir.position.set(4, 8, 6);
+  dir.castShadow = true;
+  dir.shadow.mapSize.set(2048,2048);
+  dir.shadow.camera.near = 0.5;
+  dir.shadow.camera.far = 50;
+  scene.add(dir);
+
+  const rim = new THREE.PointLight(0xffc5df, 0.5, 20);
+  rim.position.set(-6, 3, -4);
+  scene.add(rim);
+
+  // Floor (soft)
+  const floorGeo = new THREE.PlaneGeometry(20,20);
+  const floorMat = new THREE.MeshStandardMaterial({color:0xfff7fb, roughness:1});
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.rotation.x = -Math.PI/2;
+  floor.position.y = -1.05;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Box main body
+  const boxW = 2.2, boxH = 1.4, boxD = 1.8;
+  const bodyGeo = new THREE.BoxGeometry(boxW, boxH, boxD, 32,32,32);
+  // slightly bevel by smooth normals via env? keep geometry dense for shading
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0xffc6df,
+    metalness: 0.05,
+    roughness: 0.25,
+    clearcoat: 0.25,
+    clearcoatRoughness: 0.12
+  });
+  const body = new THREE.Mesh(bodyGeo, bodyMat);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  body.position.y = 0;
+  scene.add(body);
+
+  // Lid (thin box) separate mesh
+  const lidGeo = new THREE.BoxGeometry(boxW + 0.04, 0.26, boxD + 0.04, 16,16,16);
+  const lidMat = new THREE.MeshStandardMaterial({
+    color: 0xff8fb3,
+    metalness: 0.12,
+    roughness: 0.18,
+    clearcoat: 0.35
+  });
+  const lid = new THREE.Mesh(lidGeo, lidMat);
+  lid.castShadow = true;
+  lid.receiveShadow = true;
+  lid.position.y = boxH*0.5 + 0.13;
+  scene.add(lid);
+
+  // Ribbons (thin long boxes)
+  const rvGeo = new THREE.BoxGeometry(0.12, boxH + 0.2, 0.22);
+  const rhGeo = new THREE.BoxGeometry(boxW - 0.2, 0.12, 0.22);
+  const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xff2f7f, metalness:0.25, roughness:0.22 });
+  const ribbonV = new THREE.Mesh(rvGeo, ribbonMat);
+  ribbonV.position.y = 0;
+  ribbonV.position.z = 0.06;
+  scene.add(ribbonV);
+  const ribbonH = new THREE.Mesh(rhGeo, ribbonMat);
+  ribbonH.position.y = 0;
+  ribbonH.position.z = 0.06;
+  scene.add(ribbonH);
+
+  // Bow (two torus loops)
+  const torusGeo = new THREE.TorusGeometry(0.32, 0.12, 16, 40);
+  const bowMat = new THREE.MeshStandardMaterial({ color:0xff2f7f, metalness:0.35, roughness:0.18 });
+  const bow1 = new THREE.Mesh(torusGeo, bowMat);
+  bow1.position.set(-0.42, lid.position.y + 0.02, 0.06);
+  bow1.rotation.x = Math.PI*0.22;
+  bow1.rotation.z = Math.PI*0.45;
+  scene.add(bow1);
+  const bow2 = bow1.clone();
+  bow2.position.set(0.42, lid.position.y + 0.02, 0.06);
+  bow2.rotation.z = -Math.PI*0.45;
+  scene.add(bow2);
+
+  // subtle group for ease of animation
+  const giftGroup = new THREE.Group();
+  giftGroup.add(body);
+  giftGroup.add(ribbonV);
+  giftGroup.add(ribbonH);
+  giftGroup.add(bow1);
+  giftGroup.add(bow2);
+  scene.add(giftGroup);
+
+  // shadows receive
+  body.castShadow = true; lid.castShadow = true;
+
+  // animation state
+  let targetRotY = 0;
+  let lastTime = performance.now();
+  // hover rotation via mouse in container
+  mount.addEventListener('mousemove', (ev) => {
+    const rect = mount.getBoundingClientRect();
+    const nx = (ev.clientX - rect.left) / rect.width;
+    targetRotY = (nx - 0.5) * 0.8;
+  });
+
+  // click to blow-off the lid (opening style C: lid blows off with sparkles)
+  let opened = false;
+  renderer.domElement.style.cursor = 'pointer';
+  renderer.domElement.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    // animate lid to "blow off": give velocity & rotation
+    // we'll use GSAP to update lid.position + rotation over time
+    const blowX = (Math.random() - 0.5) * 3;
+    const blowZ = -3 - Math.random()*2;
+    const blowRot = (Math.random() - 0.5) * 6;
+
+    gsap.to(lid.position, { y: lid.position.y + 1.2, x: blowX, z: blowZ, duration: 1.1, ease:'power3.out' });
+    gsap.to(lid.rotation, { x: lid.rotation.x + 2.2, z: blowRot, duration: 1.2, ease:'power3.out' });
+    // send ribbon pieces with the lid too
+    gsap.to([ribbonV.position, ribbonH.position, bow1.position, bow2.position], {
+      y: '+=0.9', x: `+=${blowX*0.8}`, z: `+=${blowZ*0.8}`, duration: 1.1, ease:'power3.out'
+    });
+
+    // small scale pop of body
+    gsap.fromTo(body.scale, {x:1, y:1, z:1}, {x:1.02, y:1.02, z:1.02, duration:0.28, yoyo:true, repeat:1, ease:'back.out(1.2)'});
+
+    // spawn sparkles & confetti
+    spawnSparklesAndConfetti();
+
+    // reveal overlay after a short delay
+    setTimeout(() => {
+      revealBirthday();
+    }, 900);
+  });
+
+  // render loop
+  function animate(){
+    requestAnimationFrame(animate);
+    // smooth rotation to target
+    giftGroup.rotation.y += (targetRotY - giftGroup.rotation.y) * 0.06;
+    // subtle bobbing
+    const t = performance.now() * 0.001;
+    giftGroup.position.y = Math.sin(t*0.9) * 0.02;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // resize observer
+  new ResizeObserver(()=> {
+    const w = mount.clientWidth, h = mount.clientHeight;
+    renderer.setSize(w,h);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }).observe(mount);
+}
+
+/* spawn sparkles/confetti when lid blows off */
+function spawnSparklesAndConfetti(){
+  // 1) sparkles (small white particle bursts)
+  for(let i=0;i<22;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = (50 + (Math.random()-0.5)*20) + 'vw';
+    el.style.top = (45 + (Math.random()-0.5)*12) + 'vh';
+    el.style.fontSize = (8 + Math.random()*22) + 'px';
+    el.innerText = Math.random()<0.5 ? '💖' : '✨';
+    document.body.appendChild(el);
+    const dx = (Math.random()-0.5)*900;
+    const dy = - (200 + Math.random()*600);
+    gsap.to(el, {x: dx, y: dy, rotation: Math.random()*720, duration: 1.6 + Math.random()*0.9, ease:'power3.out', onComplete: ()=> el.remove()});
+  }
+}
+
+/* reveal overlay */
+function revealBirthday(){
+  const box = document.getElementById('revealBox');
+  box.classList.add('visible');
+  box.setAttribute('aria-hidden','false');
+  gsap.fromTo(box, {scale:0.92, opacity:0}, {scale:1, opacity:1, duration:0.7, ease:'elastic.out(1,0.6)'});
+}
+document.getElementById('closeReveal').addEventListener('click', ()=>{
+  const box = document.getElementById('revealBox');
+  gsap.to(box, {scale:0.95, opacity:0, duration:0.35, onComplete: ()=> { box.classList.remove('visible'); box.setAttribute('aria-hidden','true'); }});
+});
+
+/* When final slide becomes active, initialize three.js gift once */
+const slidesEl = document.getElementById('slides');
+const mo = new MutationObserver(() => {
+  const active = slides.find(s => s.classList.contains('active'));
+  const idx = slides.indexOf(active);
+  if(idx === total-1 || idx === slides.length-1){
+    // init gift
+    initGift();
+  }
+});
+mo.observe(slidesEl, { attributes:true, subtree:true, attributeFilter:['class'] });
+
+/* Confetti hearts ambient */
+setInterval(()=> {
+  const h = document.createElement('div');
+  h.className = 'confetti';
+  h.innerText = ['💗','💝','💕','💞'][Math.floor(Math.random()*4)];
+  h.style.left = (Math.random()*100) + 'vw';
+  h.style.top = (85 + Math.random()*18) + 'vh';
+  h.style.fontSize = (12 + Math.random()*22) + 'px';
+  document.body.appendChild(h);
+  gsap.to(h, {y:- (150 + Math.random()*350), opacity:0, duration:6 + Math.random()*4, ease:'power1.out', onComplete: ()=> h.remove()});
+}, 900);
+
+/* Keep other slide controls (keyboard) */
+document.addEventListener('keydown', (e)=> {
+  if(e.key === 'ArrowRight' || e.key === 'Enter'){
+    if(current === slides.length-2){
+      showHeartsLoadingThenGoLast();
+      return;
+    }
+    if(current < slides.length-1){
+      current++; showSlide(current);
+    }
+  }
+});
+
+/* Small initial animations */
+window.addEventListener('load', ()=> {
+  gsap.from('.title', {y:28, opacity:0, duration:0.9, stagger:0.08, ease:'power3.out'});
+});
+</script>
+
+</body>
+</html>
+
+
+
